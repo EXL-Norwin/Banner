@@ -37,3 +37,18 @@ version	original_label	original_path	archive_path	bytes	sha256
 0.0.3	BannerV3	BannerV3/BannerV3-green.exe	dist/windows/Banner-green.exe	573281	8db562774ab5ef9f9451808db8149a3aa2fd9da01258b637ac61a9c72a9c3b56
 0.0.3	BannerV3	BannerV3/BannerV3-Yellow.exe	dist/windows/Banner-yellow.exe	573281	7cfde49962cefced44c655f1fe8086b83be3bf27d997854fdb42c445dccc1cc5
 0.0.3	BannerV3	BannerV3/BannerV3.cpp	src/Banner.cpp	7223	eaf7115ecbe27ad0d4d05a3240210f69e20b946ad3ab688586c9772e88fe76de
+0.0.4	BannerV4	banner/BannerV4/bannertest.cpp	src/variants/bannertest.cpp	6254	5237893f1668411f21e9501e77545cce5e1f263d42ed3b6ea6c123cb19f36b6e
+0.0.4	BannerV4	banner/BannerV4/BannerV4-green.exe	dist/windows/Banner-green.exe	2860784	c993e2c171105439cc88b0807def1efab94ae02fa0c836eeb346b3abe8516679
+0.0.4	BannerV4	banner/BannerV4/BannerV4-yellow.exe	dist/windows/Banner-yellow.exe	2860784	872bc9ff54147d3347e3a95302a5216f2508ef139f70d9a17630f575c1237042
+0.0.4	BannerV4	banner/BannerV4/BannerV4.cpp	src/variants/bannertest.cpp	6254	5237893f1668411f21e9501e77545cce5e1f263d42ed3b6ea6c123cb19f36b6e
+0.0.4	BannerV4	banner/BannerV4/BannerV4.exe	dist/windows/Banner.exe	573479	90a593cd889e75abad26772216665e00ce54d43d75ef8e7bf4931aae40567394
+0.0.4	BannerV4	banner/BannerV4/BannerV4test.cpp	src/variants/BannerV4test.cpp	9597	e637855a1ccc03192fdab05668b26458ce6a3001ccb7564f105991c8c96a4b70
+0.0.4	BannerV4	banner/BannerV4/Updated_BannerV4.cpp	src/variants/Updated_BannerV4.cpp	6111	9a2b0d0b73ca576c663ccbb621ec393e35bd92404344f02cb08c3e55c40c0026
+0.0.4	BannerV4	BannerV4/BannerV4-green.exe	dist/windows/variants/earlier-v4/Banner-green.exe	574071	012a6f7215d557c814d09fed5af2670d5c54e287d504bfbcbc45b17a917707a5
+0.0.4	BannerV4	BannerV4/BannerV4-yellow.exe	dist/windows/variants/earlier-v4/Banner-yellow.exe	574071	572ea4516eeca23d86a299ed4a4f9199122d8fe46acdc1e97d86cfaa8c8a0031
+0.0.4	BannerV4	BannerV4/BannerV4.cpp	src/Banner.cpp	7288	952398a8e765b2ac1436f73bfb90447f845afbb9ede8e6de96011186b6c4664c
+0.0.4	BannerV4	BannerV4/BannerV4.exe	dist/windows/Banner.exe	573479	90a593cd889e75abad26772216665e00ce54d43d75ef8e7bf4931aae40567394
+0.0.4	BannerV4	BannerV4/BannerV4test.cpp	src/variants/earlier-v4/BannerV4test.cpp	7739	d1c661bfffc0e49538df1ab0a8d55c86513d595cdf1b71c616bbb5ca95d4ff90
+0.0.4	Unversioned accompanying file (see original path)	banner/.banner-closest-ver.cpp	src/variants/banner-closest-ver.cpp	5664	5a8673347f87f96072493a1810dc276861db9106b0a5bc1a09d70eb18be92377
+0.0.4	Unversioned accompanying file (see original path)	banner/Instructions.txt	docs/Instructions.txt	1098	c154fa09f860c96d90ec101442e61b584a5dfc3a3cd19686c1be2fa29d17be9b
+0.0.4	Unversioned accompanying file (see original path)	banner/Updated_BannerV4.cpp	src/variants/Updated_BannerV4.cpp	6111	9a2b0d0b73ca576c663ccbb621ec393e35bd92404344f02cb08c3e55c40c0026

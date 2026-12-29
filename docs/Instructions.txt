@@ -1,0 +1,31 @@
+To compile a custom color scheme update the text and banner colors with desired RGB codes. Below are some for quick reference.
+
+follow the software install prep from the following youtube video: https://www.youtube.com/watch?v=-TkoO8Z07hI&t=1455s
+
+g++ bannertest.cpp -o BannerV4-green.exe -lws2_32 -liphlpapi -lgdi32 -luser32 -std=c++11 -mwindows
+
+Light Purple: RGB: (189, 147, 249)
+Purple: RGB: (128, 0, 255)
+Rich Purple: RGB: (128, 0, 128)
+Dark Purple: RGB: (102, 45, 145)
+Red: RGB: (255, 0, 0)
+Blue: RGB: (0, 0, 255)
+Orange: RGB: (255, 165, 0)
+Green: RGB: (0, 128, 0)
+Bright Green: RGB: (0, 255, 0)
+Yellow: RGB: (255, 255, 0)
+Cyan: RGB: (0, 255, 255)
+Magenta: RGB: (255, 0, 255)
+Brown: RGB: (165, 42, 42)
+Pink: RGB: (255, 192, 203)
+Gray: RGB: (128, 128, 128)
+White: RGB: (255, 255, 255)
+Black: RGB: (0, 0, 0)
+
+
+For auto start do the following:
+windows key + r
+enter the following "shell:common startup"
+click "OK"
+Copy and paste the desired Banner executable into directory.
+Note: this will auto start the program but be a delayed start for first log-in after boot.

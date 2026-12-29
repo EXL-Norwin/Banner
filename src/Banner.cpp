@@ -14,7 +14,7 @@
 #define IDT_INITIAL_POSITION_TIMER 2
 #define MAX_SETUP_RETRIES 5
 
-COLORREF g_BannerColor = RGB(255, 255, 0); // Banner RGB color code.
+COLORREF g_BannerColor = RGB(0, 255, 0); // Banner RGB color code.
 COLORREF g_TextColor = RGB(0, 0, 0); // Text RGB color code.
 int setupRetryCount = 0;
 
@@ -133,6 +133,7 @@ LRESULT CALLBACK WindowProcedure(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
                 } else {
                     KillTimer(hwnd, IDT_INITIAL_POSITION_TIMER);
                 }
+                InvalidateRect(hwnd, NULL, TRUE); // Force redraw
             }
             return 0;
 
