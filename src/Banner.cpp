@@ -14,7 +14,7 @@
 #define IDT_INITIAL_POSITION_TIMER 2
 #define MAX_SETUP_RETRIES 5
 
-COLORREF g_BannerColor = RGB(255, 0, 0); // Banner RGB color code.
+COLORREF g_BannerColor = RGB(255, 255, 0); // Banner RGB color code.
 COLORREF g_TextColor = RGB(0, 0, 0); // Text RGB color code.
 int setupRetryCount = 0;
 
@@ -44,19 +44,41 @@ std::string getIP() {
     if (!initWinsock()) {
         return "Winsock init failed";
     }
-    char ac[80];
-    if (gethostname(ac, sizeof(ac)) == SOCKET_ERROR) {
-        WSACleanup();
-        return "IP retrieval failed";
+
+    PIP_ADAPTER_INFO adapterInfo;
+    PIP_ADAPTER_INFO adapter = nullptr;
+    DWORD adapterInfoSize = sizeof(IP_ADAPTER_INFO);
+    adapterInfo = (IP_ADAPTER_INFO *)malloc(adapterInfoSize);
+
+    if (GetAdaptersInfo(adapterInfo, &adapterInfoSize) == ERROR_BUFFER_OVERFLOW) {
+        free(adapterInfo);
+        adapterInfo = (IP_ADAPTER_INFO *)malloc(adapterInfoSize);
     }
-    struct hostent *phe = gethostbyname(ac);
-    if (phe == nullptr) {
-        WSACleanup();
-        return "IP retrieval failed";
+
+    if (GetAdaptersInfo(adapterInfo, &adapterInfoSize) == NO_ERROR) {
+        adapter = adapterInfo;
+        while (adapter) {
+            std::string adapterName(adapter->AdapterName);
+            std::string adapterDesc(adapter->Description);
+            
+            if (adapterDesc.find("VMware") == std::string::npos &&
+                adapterDesc.find("vEthernet") == std::string::npos &&
+                adapter->Type == MIB_IF_TYPE_ETHERNET) {
+                
+                if (adapter->IpAddressList.IpAddress.String[0] != '0') {
+                    std::string ip = adapter->IpAddressList.IpAddress.String;
+                    free(adapterInfo);
+                    WSACleanup();
+                    return ip;
+                }
+            }
+            adapter = adapter->Next;
+        }
     }
-    std::string ip = inet_ntoa(*(struct in_addr*)phe->h_addr_list[0]);
+    
+    free(adapterInfo);
     WSACleanup();
-    return ip;
+    return "IP retrieval failed";
 }
 
 void RegisterAppBar(HWND hwnd, BOOL fRegister) {

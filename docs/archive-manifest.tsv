@@ -31,3 +31,9 @@ version	original_label	original_path	archive_path	bytes	sha256
 0.0.2	BannerV2	BannerV2/BannerV2-red.exe	dist/windows/Banner-red.exe	572871	0088bcd67367f87a1a2ce740ee84f64ac58b80788701aed5871702886ca7f8e2
 0.0.2	BannerV2	BannerV2/BannerV2-yellow.exe	dist/windows/Banner-yellow.exe	572871	6def7c05ad4f8d2e94729f77fd7465d566bec0058abb8b7062ece2f8205aa63a
 0.0.2	BannerV2	BannerV2/BannerV2.cpp	src/Banner.cpp	6315	e9e01e634572ef7f38303d32a17c21b426fd8f01d369965a39b9114c5e79aece
+0.0.3	BannerV3	banner/BannerV3/BannerV3-green.exe	dist/windows/Banner-green.exe	573281	8db562774ab5ef9f9451808db8149a3aa2fd9da01258b637ac61a9c72a9c3b56
+0.0.3	BannerV3	banner/BannerV3/BannerV3-Yellow.exe	dist/windows/Banner-yellow.exe	573281	7cfde49962cefced44c655f1fe8086b83be3bf27d997854fdb42c445dccc1cc5
+0.0.3	BannerV3	banner/BannerV3/BannerV3.cpp	src/Banner.cpp	7223	eaf7115ecbe27ad0d4d05a3240210f69e20b946ad3ab688586c9772e88fe76de
+0.0.3	BannerV3	BannerV3/BannerV3-green.exe	dist/windows/Banner-green.exe	573281	8db562774ab5ef9f9451808db8149a3aa2fd9da01258b637ac61a9c72a9c3b56
+0.0.3	BannerV3	BannerV3/BannerV3-Yellow.exe	dist/windows/Banner-yellow.exe	573281	7cfde49962cefced44c655f1fe8086b83be3bf27d997854fdb42c445dccc1cc5
+0.0.3	BannerV3	BannerV3/BannerV3.cpp	src/Banner.cpp	7223	eaf7115ecbe27ad0d4d05a3240210f69e20b946ad3ab688586c9772e88fe76de
