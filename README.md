@@ -2,7 +2,7 @@
 
 Historical archive of Banner, a native Windows desktop information banner application.
 
-**Version 0.0.4** (original release label: BannerV4).
+**Version 0.0.5** (original release label: BannerV5).
 
 ## Layout
 
@@ -17,6 +17,7 @@ Historical archive of Banner, a native Windows desktop information banner applic
 - 0.0.2 — original BannerV2.
 - 0.0.3 — original BannerV3.
 - 0.0.4 — original BannerV4.
+- 0.0.5 — original BannerV5.
 
 Version labels have been normalized to x.x.x in Git; original file contents and embedded version strings have not been modified. The manifest records original paths, normalized release, archived paths, SHA-256 digests and lengths. Identical duplicate files within a release share one archive path. Previous release contents are retained in Git history, not copied alongside the current source. No archived application was executed or rebuilt.
 

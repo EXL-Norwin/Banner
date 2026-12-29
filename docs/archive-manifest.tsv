@@ -52,3 +52,6 @@ version	original_label	original_path	archive_path	bytes	sha256
 0.0.4	Unversioned accompanying file (see original path)	banner/.banner-closest-ver.cpp	src/variants/banner-closest-ver.cpp	5664	5a8673347f87f96072493a1810dc276861db9106b0a5bc1a09d70eb18be92377
 0.0.4	Unversioned accompanying file (see original path)	banner/Instructions.txt	docs/Instructions.txt	1098	c154fa09f860c96d90ec101442e61b584a5dfc3a3cd19686c1be2fa29d17be9b
 0.0.4	Unversioned accompanying file (see original path)	banner/Updated_BannerV4.cpp	src/variants/Updated_BannerV4.cpp	6111	9a2b0d0b73ca576c663ccbb621ec393e35bd92404344f02cb08c3e55c40c0026
+0.0.5	BannerV5	banner/BannerV5/BannerV5-green.exe	dist/windows/Banner-green.exe	2861054	32c760dbbe33f0bf93b25749fcc9a396541c32e7058129b30ceded33faec28ed
+0.0.5	BannerV5	banner/BannerV5/BannerV5-yellow.exe	dist/windows/Banner-yellow.exe	2861054	866862cdedbaef34b0f161a0baf0247dd58c51b541a87b8da031178b9de144bb
+0.0.5	BannerV5	banner/BannerV5/BannerV5.cpp	src/Banner.cpp	7516	39464acc8c67bd6d1426dab84da6f8012776b918b4f88939e338036627249543

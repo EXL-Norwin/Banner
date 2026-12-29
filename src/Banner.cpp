@@ -1,138 +1,108 @@
-#include <winsock2.h>
 #include <windows.h>
-#include <iphlpapi.h>
+#include <shellapi.h> // Include for SHAppBarMessage
 #include <iostream>
 #include <string>
+#include <array>
+#include <cstdio>
+#include <memory>
 #include <algorithm>
-#include <shellapi.h>
 
-#pragma comment(lib, "Ws2_32.lib")
-#pragma comment(lib, "iphlpapi.lib")
 #pragma comment(lib, "user32.lib")
 #pragma comment(lib, "gdi32.lib")
+#pragma comment(lib, "shell32.lib") // Link against shell32.lib
 
-#define IDT_INITIAL_POSITION_TIMER 2
-#define MAX_SETUP_RETRIES 5
+#define IDT_INITIAL_POSITION_TIMER 1 // Timer ID
 
-COLORREF g_BannerColor = RGB(0, 255, 0); // Banner RGB color code.
-COLORREF g_TextColor = RGB(0, 0, 0); // Text RGB color code.
-int setupRetryCount = 0;
+// RGB color codes for the banner and text
+COLORREF g_BannerColor = RGB(255, 255, 0); // Banner background color
+COLORREF g_TextColor = RGB(0, 0, 0);       // Text color
+const int bannerOriginalHeight = 20;
+const int bannerHeight = (bannerOriginalHeight * 2) / 3; // Set to two-thirds of original height
 
-bool initWinsock() {
-    WSADATA wsaData;
-    int result = WSAStartup(MAKEWORD(2,2), &wsaData);
-    return result == 0;
+// Global variables to store the IP and hostname
+std::string g_ip = "IP retrieval or resolution failed";
+std::string g_hostname = "Hostname retrieval failed";
+
+UINT g_uAppBarMessage; // Global variable for the AppBar callback message
+
+std::string execCommand(const std::string& cmd) {
+    std::string result;
+    std::array<char, 128> buffer;
+    std::shared_ptr<FILE> pipe(_popen(cmd.c_str(), "r"), _pclose);
+    if (!pipe) return "popen failed!";
+    while (fgets(buffer.data(), buffer.size(), pipe.get()) != nullptr) {
+        result += buffer.data();
+    }
+    return result;
 }
 
-std::string getHostname() {
-    if (!initWinsock()) {
-        return "Winsock init failed";
-    }
-    char hostname[256];
-    if (gethostname(hostname, sizeof(hostname)) != 0) {
-        WSACleanup();
-        return "Hostname retrieval failed";
-    }
-    WSACleanup();
-    std::string hostStr(hostname);
-    std::transform(hostStr.begin(), hostStr.end(), hostStr.begin(),
-                   [](unsigned char c){ return std::toupper(c); });
-    return hostStr;
-}
+std::string getIP(const std::string& hostname) {
+    std::string nslookupResult = execCommand("nslookup " + hostname);
+    std::cout << "Nslookup Result: " << nslookupResult << std::endl;
 
-std::string getIP() {
-    if (!initWinsock()) {
-        return "Winsock init failed";
-    }
-
-    PIP_ADAPTER_INFO adapterInfo;
-    PIP_ADAPTER_INFO adapter = nullptr;
-    DWORD adapterInfoSize = sizeof(IP_ADAPTER_INFO);
-    adapterInfo = (IP_ADAPTER_INFO *)malloc(adapterInfoSize);
-
-    if (GetAdaptersInfo(adapterInfo, &adapterInfoSize) == ERROR_BUFFER_OVERFLOW) {
-        free(adapterInfo);
-        adapterInfo = (IP_ADAPTER_INFO *)malloc(adapterInfoSize);
-    }
-
-    if (GetAdaptersInfo(adapterInfo, &adapterInfoSize) == NO_ERROR) {
-        adapter = adapterInfo;
-        while (adapter) {
-            std::string adapterName(adapter->AdapterName);
-            std::string adapterDesc(adapter->Description);
-            
-            if (adapterDesc.find("VMware") == std::string::npos &&
-                adapterDesc.find("vEthernet") == std::string::npos &&
-                adapter->Type == MIB_IF_TYPE_ETHERNET) {
-                
-                if (adapter->IpAddressList.IpAddress.String[0] != '0') {
-                    std::string ip = adapter->IpAddressList.IpAddress.String;
-                    free(adapterInfo);
-                    WSACleanup();
-                    return ip;
-                }
-            }
-            adapter = adapter->Next;
+    // Extract the correct IP address from the nslookup result
+    size_t pos = nslookupResult.find("Name:");
+    if (pos != std::string::npos) {
+        // Look for the "Address:" following the "Name:"
+        pos = nslookupResult.find("Address:", pos);
+        if (pos != std::string::npos) {
+            pos += 9; // Skip "Address: "
+            size_t endPos = nslookupResult.find("\n", pos);
+            return nslookupResult.substr(pos, endPos - pos);
         }
     }
-    
-    free(adapterInfo);
-    WSACleanup();
     return "IP retrieval failed";
 }
 
-void RegisterAppBar(HWND hwnd, BOOL fRegister) {
-    APPBARDATA abd;
-    abd.cbSize = sizeof(APPBARDATA);
-    abd.hWnd = hwnd;
-    if (fRegister) {
-        SHAppBarMessage(ABM_NEW, &abd);
-    } else {
-        SHAppBarMessage(ABM_REMOVE, &abd);
+std::string getSystemHostname() {
+    char hostnameBuffer[MAX_COMPUTERNAME_LENGTH + 1];
+    DWORD size = sizeof(hostnameBuffer);
+    if (GetComputerNameA(hostnameBuffer, &size)) {
+        return std::string(hostnameBuffer);
     }
+    return "Hostname retrieval failed";
 }
 
 void SetAppBarPosition(HWND hwnd) {
-    APPBARDATA abd;
+    APPBARDATA abd = {0};
     abd.cbSize = sizeof(APPBARDATA);
     abd.hWnd = hwnd;
     abd.uEdge = ABE_TOP;
-    int appBarWidth = GetSystemMetrics(SM_CXSCREEN);
-    int appBarHeight = 20;
     abd.rc.left = 0;
     abd.rc.top = 0;
-    abd.rc.right = appBarWidth;
-    abd.rc.bottom = appBarHeight;
+    abd.rc.right = GetSystemMetrics(SM_CXSCREEN);
+    abd.rc.bottom = bannerHeight;
+
+    // Query the system for the correct position
     SHAppBarMessage(ABM_QUERYPOS, &abd);
+    // Set the position
     SHAppBarMessage(ABM_SETPOS, &abd);
-    MoveWindow(hwnd, abd.rc.left, abd.rc.top, abd.rc.right - abd.rc.left, abd.rc.bottom - abd.rc.top, TRUE);
+    MoveWindow(hwnd, abd.rc.left, abd.rc.top,
+               abd.rc.right - abd.rc.left, abd.rc.bottom - abd.rc.top, TRUE);
 }
 
 LRESULT CALLBACK WindowProcedure(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
     static HFONT hFont = NULL;
     switch (msg) {
-        case WM_CREATE:
+        case WM_CREATE: {
             hFont = CreateFont(14, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE, ANSI_CHARSET,
                                OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY,
                                DEFAULT_PITCH | FF_SWISS, "Arial");
-            RegisterAppBar(hwnd, TRUE);
             SetTimer(hwnd, IDT_INITIAL_POSITION_TIMER, 100, NULL); // Delay initial position
-            return 0;
 
-        case WM_DISPLAYCHANGE:
-            // Display settings change, reset retry count
-            setupRetryCount = 0;
-            SetTimer(hwnd, IDT_INITIAL_POSITION_TIMER, 100, NULL);
+            // Register the AppBar
+            APPBARDATA abd = {0};
+            abd.cbSize = sizeof(APPBARDATA);
+            abd.hWnd = hwnd;
+            abd.uCallbackMessage = g_uAppBarMessage; // Set the callback message
+            SHAppBarMessage(ABM_NEW, &abd);
             return 0;
+        }
 
         case WM_TIMER:
             if (wp == IDT_INITIAL_POSITION_TIMER) {
                 SetAppBarPosition(hwnd);
-                if (++setupRetryCount < MAX_SETUP_RETRIES) {
-                    SetTimer(hwnd, IDT_INITIAL_POSITION_TIMER, 100, NULL); // Retry after 100 ms
-                } else {
-                    KillTimer(hwnd, IDT_INITIAL_POSITION_TIMER);
-                }
+                KillTimer(hwnd, IDT_INITIAL_POSITION_TIMER);
                 InvalidateRect(hwnd, NULL, TRUE); // Force redraw
             }
             return 0;
@@ -145,67 +115,93 @@ LRESULT CALLBACK WindowProcedure(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
             GetClientRect(hwnd, &rect);
             SetBkMode(hdc, TRANSPARENT);
             SetTextColor(hdc, g_TextColor);
-            FillRect(hdc, &rect, CreateSolidBrush(g_BannerColor)); // Set banner background color
-            std::string hostname = getHostname();
-            TextOut(hdc, 10, 2, hostname.c_str(), hostname.length());
-            std::string ip = getIP();
-            SIZE size;
-            GetTextExtentPoint32(hdc, ip.c_str(), ip.length(), &size);
-            TextOut(hdc, rect.right - size.cx - 10, 2, ip.c_str(), ip.length());
+            HBRUSH hBrush = CreateSolidBrush(g_BannerColor);
+            FillRect(hdc, &rect, hBrush); // Set banner background color
+            DeleteObject(hBrush); // Delete the brush after use
+
+            // Calculate text vertical position
+            SIZE textSize;
+            GetTextExtentPoint32(hdc, g_hostname.c_str(), static_cast<int>(g_hostname.length()), &textSize);
+            int textYPos = (bannerHeight - textSize.cy) / 2;
+
+            // Draw hostname
+            TextOut(hdc, 10, textYPos, g_hostname.c_str(), static_cast<int>(g_hostname.length()));
+
+            // Draw IP address
+            GetTextExtentPoint32(hdc, g_ip.c_str(), static_cast<int>(g_ip.length()), &textSize);
+            TextOut(hdc, rect.right - textSize.cx - 10, textYPos, g_ip.c_str(), static_cast<int>(g_ip.length()));
             EndPaint(hwnd, &ps);
             break;
         }
 
-        case WM_DESTROY:
+        case WM_DESTROY: {
             if (hFont) {
                 DeleteObject(hFont);
             }
-            RegisterAppBar(hwnd, FALSE);
+
+            // Unregister the AppBar
+            APPBARDATA abd = {0};
+            abd.cbSize = sizeof(APPBARDATA);
+            abd.hWnd = hwnd;
+            SHAppBarMessage(ABM_REMOVE, &abd);
+
             PostQuitMessage(0);
-            break;
+            return 0;
+        }
 
         default:
+            if (msg == g_uAppBarMessage) {
+                switch (wp) {
+                    case ABN_POSCHANGED:
+                        SetAppBarPosition(hwnd);
+                        break;
+                    // Handle other notifications if necessary
+                }
+                return 0;
+            }
             return DefWindowProc(hwnd, msg, wp, lp);
     }
     return 0;
 }
 
 int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrevInst, LPSTR args, int ncmdshow) {
+    // Register the AppBar callback message
+    g_uAppBarMessage = RegisterWindowMessage(TEXT("AppBarMessage"));
+
     WNDCLASSW wc = {0};
-    wc.style = 0; // No extra window styles
+    wc.style = 0;
     wc.lpfnWndProc = WindowProcedure;
     wc.hInstance = hInst;
     wc.hIcon = LoadIcon(NULL, IDI_APPLICATION);
     wc.hCursor = LoadCursor(NULL, IDC_ARROW);
     wc.hbrBackground = CreateSolidBrush(g_BannerColor);
-    wc.lpszMenuName = NULL;
     wc.lpszClassName = L"myWindowClass";
-    wc.cbClsExtra = 0;
-    wc.cbWndExtra = 0;
 
     if (!RegisterClassW(&wc))
         return -1;
 
+    g_hostname = getSystemHostname(); // Dynamically retrieve system hostname
+    g_ip = getIP(g_hostname);         // Fetch the IP for the retrieved hostname
+
     HWND hwnd = CreateWindowExW(
-        WS_EX_TOOLWINDOW,   // Extended window style for no taskbar icon
-        L"myWindowClass",   // Class name
+        WS_EX_TOOLWINDOW,         // Extended window style for no taskbar icon
+        L"myWindowClass",         // Class name
         L"System Information Banner", // Window title
-        WS_POPUP | WS_VISIBLE, // Standard window style
-        0,                    // Initial x position
-        0,                    // Initial y position
+        WS_POPUP | WS_VISIBLE,    // Standard window style
+        0,                        // Initial x position
+        0,                        // Initial y position
         GetSystemMetrics(SM_CXSCREEN), // Width
-        20,                   // Height
-        NULL,                 // Parent window (none)
-        NULL,                 // Menu (none)
-        hInst,                // Instance handle
-        NULL                  // Additional application data
+        bannerHeight,             // Height
+        NULL,                     // Parent window
+        NULL,                     // Menu
+        hInst,                    // Instance handle
+        NULL                      // Additional application data
     );
 
     if (!hwnd) return -1;
 
-    SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, GetSystemMetrics(SM_CXSCREEN), 20, SWP_SHOWWINDOW);
-    RegisterAppBar(hwnd, TRUE);
-    SetAppBarPosition(hwnd);
+    SetWindowPos(hwnd, NULL, 0, 0, GetSystemMetrics(SM_CXSCREEN), bannerHeight,
+                 SWP_SHOWWINDOW | SWP_NOZORDER | SWP_NOACTIVATE);
 
     MSG msg = {0};
     while (GetMessage(&msg, NULL, 0, 0)) {
