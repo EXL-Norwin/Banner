@@ -1,0 +1,19 @@
+C:\msys64\ucrt64\bin\g++.exe -fdiagnostics-color=always -g Z:\Projects\C-C++\banner.cpp -o Z:\Projects\C-C++\banner-dpurp-orange.exe -lws2_32 -lgdi32 -mwindows
+
+
+Light Purple: RGB: (189, 147, 249)
+Purple: RGB: (128, 0, 255)
+Rich Purple: RGB: (128, 0, 128)
+Dark Purple: RGB: (102, 45, 145)
+Red: RGB: (255, 0, 0)
+Blue: RGB: (0, 0, 255)
+Black: RGB: (0, 0, 0)
+Orange: RGB: (255, 165, 0)
+Green: RGB: (0, 128, 0)
+Yellow: RGB: (255, 255, 0)
+Cyan: RGB: (0, 255, 255)
+Magenta: RGB: (255, 0, 255)
+White: RGB: (255, 255, 255)
+Brown: RGB: (165, 42, 42)
+Pink: RGB: (255, 192, 203)
+Gray: RGB: (128, 128, 128)

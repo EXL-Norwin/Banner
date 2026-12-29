@@ -1,0 +1,5 @@
+version	original_label	original_path	archive_path	bytes	sha256
+0.0.1	BannerV1	banner/BannerV1/banner.cpp	src/Banner.cpp	5661	70455afe97b3010ab3d6e7198a6e9ac2fd616a5b1af410cf369a31bc00f9189f
+0.0.1	BannerV1	banner/BannerV1/Compile.txt	docs/Compile.txt	614	4040e4a64d7135417485acf3424e0d7f7e34ca700a44f446e63a3a04061baaef
+0.0.1	Unversioned accompanying file (see original path)	banner/banner.cpp	src/Banner.cpp	5661	70455afe97b3010ab3d6e7198a6e9ac2fd616a5b1af410cf369a31bc00f9189f
+0.0.1	Unversioned accompanying file (see original path)	banner/Compile.txt	docs/Compile.txt	614	4040e4a64d7135417485acf3424e0d7f7e34ca700a44f446e63a3a04061baaef
