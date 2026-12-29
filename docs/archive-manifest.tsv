@@ -3,3 +3,31 @@ version	original_label	original_path	archive_path	bytes	sha256
 0.0.1	BannerV1	banner/BannerV1/Compile.txt	docs/Compile.txt	614	4040e4a64d7135417485acf3424e0d7f7e34ca700a44f446e63a3a04061baaef
 0.0.1	Unversioned accompanying file (see original path)	banner/banner.cpp	src/Banner.cpp	5661	70455afe97b3010ab3d6e7198a6e9ac2fd616a5b1af410cf369a31bc00f9189f
 0.0.1	Unversioned accompanying file (see original path)	banner/Compile.txt	docs/Compile.txt	614	4040e4a64d7135417485acf3424e0d7f7e34ca700a44f446e63a3a04061baaef
+0.0.2	BannerV2	banner/BannerV2/BannerV2-black-orange.exe	dist/windows/Banner-black-orange.exe	572871	fb2d88df8085965cbcad301b18adadae6c28070342b6942138fd4888a0473075
+0.0.2	BannerV2	banner/BannerV2/BannerV2-black-red.exe	dist/windows/Banner-black-red.exe	572871	d68b82d7c7e51a5716b900336e6fedc141015a1bee65939a491d24429fde3016
+0.0.2	BannerV2	banner/BannerV2/BannerV2-black.exe	dist/windows/Banner-black.exe	572871	003852532cefdca42cac75d0d63b575d4d6d77f2cf724370efcb8ae078356abf
+0.0.2	BannerV2	banner/BannerV2/BannerV2-blue.exe	dist/windows/Banner-blue.exe	572871	cae13c42ae306df19f349ccae075ef7c56835621a9711022b947bd73c97e2cfd
+0.0.2	BannerV2	banner/BannerV2/BannerV2-cyan.exe	dist/windows/Banner-cyan.exe	572871	04dc322ca32dae7ad257d508dfdf9f2c984d01ee57d5174a1d30c1919ef6d485
+0.0.2	BannerV2	banner/BannerV2/BannerV2-dpurp-orange.exe	dist/windows/Banner-dpurp-orange.exe	572871	0ac9e70f1bb2849bef9cdbbf48ddfc774bf1a139ba203e06a3d9fc12d5f44d88
+0.0.2	BannerV2	banner/BannerV2/BannerV2-dpurp.exe	dist/windows/Banner-dpurp.exe	572871	4517d66e230c0a860ac642549eae6bc3866a5559629ba93f4172435a3f19cb7b
+0.0.2	BannerV2	banner/BannerV2/BannerV2-green.exe	dist/windows/Banner-green.exe	572871	f87eb8916b90c87b7effdf881720e7c6993384fee6f049ce331a4e3d873211cb
+0.0.2	BannerV2	banner/BannerV2/BannerV2-lpurp.exe	dist/windows/Banner-lpurp.exe	572871	26378f7c7fbf2fe1890a4c4149d19387c242b8a1ee5399ebfae29fd4c359e420
+0.0.2	BannerV2	banner/BannerV2/BannerV2-orange.exe	dist/windows/Banner-orange.exe	572871	8b9da79c3e04e153edceea5e05468797e643a69473a0f0d4c82aab0af1529ab2
+0.0.2	BannerV2	banner/BannerV2/BannerV2-purp.exe	dist/windows/Banner-purp.exe	572871	85704f493012676f364cef8df4503a312e52c481584485e8162391c2212687b0
+0.0.2	BannerV2	banner/BannerV2/BannerV2-red.exe	dist/windows/Banner-red.exe	572871	0088bcd67367f87a1a2ce740ee84f64ac58b80788701aed5871702886ca7f8e2
+0.0.2	BannerV2	banner/BannerV2/BannerV2-yellow.exe	dist/windows/Banner-yellow.exe	572871	6def7c05ad4f8d2e94729f77fd7465d566bec0058abb8b7062ece2f8205aa63a
+0.0.2	BannerV2	banner/BannerV2/BannerV2.cpp	src/Banner.cpp	6315	e9e01e634572ef7f38303d32a17c21b426fd8f01d369965a39b9114c5e79aece
+0.0.2	BannerV2	BannerV2/BannerV2-black-orange.exe	dist/windows/Banner-black-orange.exe	572871	fb2d88df8085965cbcad301b18adadae6c28070342b6942138fd4888a0473075
+0.0.2	BannerV2	BannerV2/BannerV2-black-red.exe	dist/windows/Banner-black-red.exe	572871	d68b82d7c7e51a5716b900336e6fedc141015a1bee65939a491d24429fde3016
+0.0.2	BannerV2	BannerV2/BannerV2-black.exe	dist/windows/Banner-black.exe	572871	003852532cefdca42cac75d0d63b575d4d6d77f2cf724370efcb8ae078356abf
+0.0.2	BannerV2	BannerV2/BannerV2-blue.exe	dist/windows/Banner-blue.exe	572871	cae13c42ae306df19f349ccae075ef7c56835621a9711022b947bd73c97e2cfd
+0.0.2	BannerV2	BannerV2/BannerV2-cyan.exe	dist/windows/Banner-cyan.exe	572871	04dc322ca32dae7ad257d508dfdf9f2c984d01ee57d5174a1d30c1919ef6d485
+0.0.2	BannerV2	BannerV2/BannerV2-dpurp-orange.exe	dist/windows/Banner-dpurp-orange.exe	572871	0ac9e70f1bb2849bef9cdbbf48ddfc774bf1a139ba203e06a3d9fc12d5f44d88
+0.0.2	BannerV2	BannerV2/BannerV2-dpurp.exe	dist/windows/Banner-dpurp.exe	572871	4517d66e230c0a860ac642549eae6bc3866a5559629ba93f4172435a3f19cb7b
+0.0.2	BannerV2	BannerV2/BannerV2-green.exe	dist/windows/Banner-green.exe	572871	f87eb8916b90c87b7effdf881720e7c6993384fee6f049ce331a4e3d873211cb
+0.0.2	BannerV2	BannerV2/BannerV2-lpurp.exe	dist/windows/Banner-lpurp.exe	572871	26378f7c7fbf2fe1890a4c4149d19387c242b8a1ee5399ebfae29fd4c359e420
+0.0.2	BannerV2	BannerV2/BannerV2-orange.exe	dist/windows/Banner-orange.exe	572871	8b9da79c3e04e153edceea5e05468797e643a69473a0f0d4c82aab0af1529ab2
+0.0.2	BannerV2	BannerV2/BannerV2-purp.exe	dist/windows/Banner-purp.exe	572871	85704f493012676f364cef8df4503a312e52c481584485e8162391c2212687b0
+0.0.2	BannerV2	BannerV2/BannerV2-red.exe	dist/windows/Banner-red.exe	572871	0088bcd67367f87a1a2ce740ee84f64ac58b80788701aed5871702886ca7f8e2
+0.0.2	BannerV2	BannerV2/BannerV2-yellow.exe	dist/windows/Banner-yellow.exe	572871	6def7c05ad4f8d2e94729f77fd7465d566bec0058abb8b7062ece2f8205aa63a
+0.0.2	BannerV2	BannerV2/BannerV2.cpp	src/Banner.cpp	6315	e9e01e634572ef7f38303d32a17c21b426fd8f01d369965a39b9114c5e79aece
