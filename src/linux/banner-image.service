@@ -1,0 +1,18 @@
+[Unit]
+Description=Banner lock and login background
+Before=display-manager.service
+
+[Service]
+User=banner-image
+StateDirectory=banner
+WorkingDirectory=/var/lib/banner
+ExecStartPre=/usr/bin/Banner --render
+ExecStart=/usr/bin/Banner --watch
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=graphical.target

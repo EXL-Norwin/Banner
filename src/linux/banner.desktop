@@ -1,0 +1,5 @@
+[Desktop Entry]
+Name=Banner
+Type=Application
+Exec=/usr/bin/Banner
+Terminal=false
