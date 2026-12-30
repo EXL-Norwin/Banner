@@ -10,6 +10,7 @@ $root = Join-Path ([Environment]::GetFolderPath('ProgramFiles')) 'EXL-Norwin Ban
 $exe = Join-Path $root 'Banner.exe'
 $run = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run'
 $name = 'EXL-Norwin Banner'
+$shortcut = Join-Path ([Environment]::GetFolderPath("CommonPrograms")) "Banner Settings.lnk"
 $taskName = 'EXL-Norwin Banner Images'
 if ($Action -eq 'Color' -and !$Color) { throw 'Specify -Color "#RRGGBB".' }
 if ($Action -eq 'Install' -and !(Test-Path -LiteralPath "$PSScriptRoot\Banner.exe")) {
@@ -26,6 +27,7 @@ if ($Action -eq 'Remove') {
         Stop-ScheduledTask -TaskName $taskName -TaskPath '\'
         Unregister-ScheduledTask -TaskName $taskName -TaskPath '\' -Confirm:$false
     }
+    if (Test-Path -LiteralPath $shortcut) { Remove-Item -LiteralPath $shortcut }
     Remove-ItemProperty -Path $run -Name $name -ErrorAction SilentlyContinue
     foreach ($file in 'Banner.exe','Banner.png','Banner.tmp','color.txt') {
         $item = Join-Path $root $file
@@ -40,6 +42,12 @@ if ($Action -eq 'Install') {
         }
     } else { New-Item -ItemType Directory -Path $root | Out-Null }
     Copy-Item -LiteralPath "$PSScriptRoot\Banner.exe" -Destination $exe -Force
+    $link = (New-Object -ComObject WScript.Shell).CreateShortcut($shortcut)
+    $link.TargetPath = $exe
+    $link.Arguments = '--settings'
+    $link.WorkingDirectory = $root
+    $link.Description = 'Change the computer banner color as administrator'
+    $link.Save()
     New-ItemProperty -Path $run -Name $name -Value ('"' + $exe + '"') -PropertyType String -Force | Out-Null
 }
 if ($Color) { Set-Content -LiteralPath "$root\color.txt" -Encoding Ascii -Value $Color }

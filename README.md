@@ -13,26 +13,34 @@ to anyone at the console. VPNs and multiple network adapters can affect the addr
 - [Original release notes](docs/archive-readme.md) describe the archived tree through
   0.0.5 at c605b6b. The manifest and dist/windows executables belong to those releases.
 
-## Download Windows x64 Preview 1
+## Download Windows x64 Preview 2
 
-[Download Banner-0.1.0-win64.zip](https://git.bsjhome.com/EXL-Norwin/Banner/releases/download/v0.1.0-preview.1/Banner-0.1.0-win64.zip) · [Release notes](https://git.bsjhome.com/EXL-Norwin/Banner/releases/tag/v0.1.0-preview.1)
+[Download Banner-0.1.0-win64.zip](https://git.bsjhome.com/EXL-Norwin/Banner/releases/download/v0.1.0-preview.2/Banner-0.1.0-win64.zip) · [Release notes](https://git.bsjhome.com/EXL-Norwin/Banner/releases/tag/v0.1.0-preview.2)
 
-1. Extract the ZIP to a writable folder and run `Banner.exe` without installing it.
-2. Save `#008050` in a plain text file named `color.txt` beside the executable.
-   The desktop stripe should turn green within five seconds.
-3. From PowerShell in that folder, run `.\Banner.exe --render` and open
-   `Banner.png`. This previews the image without changing Windows settings.
+### Choose a color
 
-The ZIP includes an optional administrator setup script. See the Windows section
-below for installation and separate lock-screen policy configuration.
-Desktop startup, settings and PNG generation passed on Windows Server 2025.
-Installation and visibility at lock and sign-in still need testing.
+Right-click the running stripe to open the color picker. Choose a preset or
+enter custom RGB values and select **Apply**. **Cancel** keeps the previous color.
 
-To verify the ZIP, run `Get-FileHash .\Banner-0.1.0-win64.zip -Algorithm SHA256`
-and compare the result with the published build from commit `4778093`.
+- **Installed** — Open **Banner Settings** from Start or right-click the stripe.
+  Approve the Windows administrator prompt if requested. This changes the machine
+  color for every installed session. Only settings need elevation. The desktop
+  refreshes within five seconds and the optional image renderer within 15 seconds.
+  Keep the default Program Files permissions. Reinstall if upgrading from Preview 1
+  to register the shortcut. The same window opens with `Banner.exe --settings`.
+- **Portable** — Extract to a writable folder and open `Banner.exe`. Right-click
+  to try colors without installation. Anyone with write access can change this
+  copy. It has no effect on the installed machine setting.
+
+Run `.\Banner.exe --render` in the portable folder to preview Banner.png.
+This leaves Windows policy unchanged. The portable picker, Apply, Cancel and PNG
+generation passed testing. The installed shortcut, UAC and actual lock and
+sign-in screens still require verification.
+
+ZIP SHA-256 for comparison with `Get-FileHash .\Banner-0.1.0-win64.zip`
 
 ```text
-0662D6EC574CA151C024EE91F5E1C9E6D855577E3D9F2661C22CEA2EC8F7D2FE
+E169ABCE13E23ABA46C28D0A915EA87F5DD98C394950C3ADCE89325ED4035825
 ```
 
 ## Windows x64
