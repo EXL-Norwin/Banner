@@ -13,78 +13,72 @@ to anyone at the console. VPNs and multiple network adapters can affect the addr
 - [Original release notes](docs/archive-readme.md) describe the archived tree through
   0.0.5 at c605b6b. The manifest and dist/windows executables belong to those releases.
 
-## Download Windows x64 Preview 2
+## Windows x64 Preview 3
 
-[Download Banner-0.1.0-win64.zip](https://git.bsjhome.com/EXL-Norwin/Banner/releases/download/v0.1.0-preview.2/Banner-0.1.0-win64.zip) · [Release notes](https://git.bsjhome.com/EXL-Norwin/Banner/releases/tag/v0.1.0-preview.2)
+[Download the MSI installer](https://git.bsjhome.com/EXL-Norwin/Banner/releases/download/v0.1.0-preview.3/Banner-0.1.0-preview.3-x64.msi) · [Release notes](https://git.bsjhome.com/EXL-Norwin/Banner/releases/tag/v0.1.0-preview.3)
 
-### Choose a color
+1. Close any running portable Banner. If you previously used Setup.ps1 to install
+   Preview 1 or 2, first remove that installation with its original removal command
+   (`.\Setup.ps1 -Action Remove` from elevated PowerShell). Portable copies need no removal.
+2. Double-click the MSI, keep **Desktop banner** selected and approve the administrator prompt.
+   The preview is unsigned. Check the SHA-256 before installing.
+3. Optionally select **Lock-screen image generator** for local image generation
+   before sign-in. It runs as Local Service and writes the hostname and IP to a PNG.
+   It does not change Windows lock-screen policy.
+4. Open **Banner** from Start to display the stripe immediately. It starts automatically
+   at subsequent sign-ins. Right-click it or open **Banner Settings** from Start,
+   approve elevation, choose a color and click **Apply**. **Cancel** retains the old color.
 
-Right-click the running stripe to open the color picker. Choose a preset or
-enter custom RGB values and select **Apply**. **Cancel** keeps the previous color.
+The installed color is protected by Program Files permissions. The desktop checks every
+five seconds and the optional service checks every 15 seconds. The MSI requires no
+PowerShell script. Use Installed Apps to change or uninstall Banner. Restore any
+custom image policy before removal. Uninstall removes the saved color and generated image.
 
-- **Installed** — Open **Banner Settings** from Start or right-click the stripe.
-  Approve the Windows administrator prompt if requested. This changes the machine
-  color for every installed session. Only settings need elevation. The desktop
-  refreshes within five seconds and the optional image renderer within 15 seconds.
-  Keep the default Program Files permissions. Reinstall if upgrading from Preview 1
-  to register the shortcut. The same window opens with `Banner.exe --settings`.
-- **Portable** — Extract to a writable folder and open `Banner.exe`. Right-click
-  to try colors without installation. Anyone with write access can change this
-  copy. It has no effect on the installed machine setting.
+For unattended deployment use `msiexec /i Banner-0.1.0-preview.3-x64.msi /qn`
+from an elevated process. Append `ADDLOCAL=Desktop,Images` for both features.
 
-Run `.\Banner.exe --render` in the portable folder to preview Banner.png.
-This leaves Windows policy unchanged. The portable picker, Apply, Cancel and PNG
-generation passed testing. The installed shortcut, UAC and actual lock and
-sign-in screens still require verification.
-
-ZIP SHA-256 for comparison with `Get-FileHash .\Banner-0.1.0-win64.zip`
+SHA-256 of the published MSI
 
 ```text
-E169ABCE13E23ABA46C28D0A915EA87F5DD98C394950C3ADCE89325ED4035825
+A19A6B81A55B4CBD530A54959B0A228D67BA9EA9BF3F5F0058BB596410A492D3
 ```
 
-## Windows x64
+Windows Installer extraction, payload hash checks, desktop startup and PNG rendering
+passed on Windows Server 2025. Full installation, UAC, service operation, uninstall
+and lock-screen visibility still require testing on a target system.
 
-Use Visual Studio with Desktop development with C++ and a compatible CMake.
-From the repository root in PowerShell run
+## Build on Windows x64
+
+Use Visual Studio with Desktop development with C++, CMake and a recent .NET SDK.
+These commands are for developers building the installer from source.
 
 ```powershell
 cmake -S . -B build -A x64
 cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 .\src\windows\Smoke.ps1 -Executable .\build\Release\Banner.exe
-cpack --config build/CPackConfig.cmake -C Release -B build
+dotnet tool install wix --tool-path build/wix --version 5.0.2 --allow-roll-forward
+Push-Location build/wix
+.\wix.exe extension add WixToolset.UI.wixext/5.0.2
+Pop-Location
+cmake --build build --config Release --target msi
+.\build\wix\wix.exe msi validate build/Banner-0.1.0-preview.3-x64.msi
 ```
 
-The smoke test briefly opens a banner. Run it with no other Banner in that session.
-For a portable preview, extract the ZIP into a writable folder and launch Banner.exe.
-Use --render for one adjacent Banner.png. The portable preview uses its own color.txt
-and is not a managed installation.
-
-From the extracted ZIP in elevated 64-bit PowerShell run
-
-```powershell
-.\Setup.ps1 -Action Install -Color '#FFFF00' -EnableImages
-.\Setup.ps1 -Action Color -Color '#008050'
-```
-
-Omit -EnableImages to skip the startup task on a new installation. The installer
-copies the executable to the protected EXL-Norwin Banner folder under Program Files
-and registers desktop startup at the next sign-in. The optional SYSTEM task starts
-the renderer immediately and at boot. Use only a trusted package and retain default
-Program Files permissions. Administrators set color.txt. Users can still terminate or
-cover their own desktop window. For removal first undo image policy, stop desktop
-instances in all sessions, then run `.\Setup.ps1 -Action Remove` from the package.
-Remove before reinstalling. -WhatIf previews the target without applying changes.
+Install the WiX tools once per build directory. The MSI product version is 0.1.0.
+Increase it for subsequent major upgrades. The smoke test requires no other Banner
+in the current session. Portable builds store color.txt beside Banner.exe and are
+writable by anyone with access to that folder. Run `Banner.exe --render` in a writable
+folder for a one-time preview image beside the executable.
 
 ### Windows lock and login
 
-The task generates the file. Windows controls when and where it appears.
+The optional service generates the file. Windows controls when and where it appears.
 On supported Enterprise, Education and Server Desktop Experience installations,
 set the computer Personalization policies **Force a specific default lock screen and
 logon image** and **Prevent changing lock screen and logon image**.
 Use the full local path, typically
-`C:\Program Files\EXL-Norwin Banner\Banner.png`. Consider **Show clear logon background**
+`C:\Program Files\EXL-Norwin Banner\Images\Banner.png`. Consider **Show clear logon background**
 under System / Logon. Record current policy first and restore it on removal.
 Pro needs separate device management verification. Do not assume the same GPO
 applies. Server Core has no supported graphical desktop target.

@@ -44,7 +44,7 @@ inline banner::State readState() {
     return {host, address(), banner::readColor(directory / "color.txt")};
 }
 
-inline bool snapshot(const banner::State& s) {
+inline bool saveSnapshot(const banner::State& s, const fs::path& output) {
     using namespace Gdiplus;
     using namespace banner;
     Bitmap image(width, depth, PixelFormat24bppRGB);
@@ -64,7 +64,8 @@ inline bool snapshot(const banner::State& s) {
         if (g.DrawString(ip.c_str(), -1, &font, rect, &format, &fg) != Ok) return false;
     }
     const CLSID png = {0x557cf406,0x1a04,0x11d3,{0x9a,0x73,0x00,0x00,0xf8,0x1e,0xf3,0x2e}};
-    auto temp = directory / L"Banner.tmp";
+    auto temp = output / L"Banner.tmp";
     return image.Save(temp.c_str(), &png) == Ok &&
-        MoveFileExW(temp.c_str(), (directory / L"Banner.png").c_str(), MOVEFILE_REPLACE_EXISTING);
+        MoveFileExW(temp.c_str(), (output / L"Banner.png").c_str(), MOVEFILE_REPLACE_EXISTING);
 }
+inline bool snapshot(const banner::State& s) { return saveSnapshot(s, directory); }

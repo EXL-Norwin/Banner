@@ -1,0 +1,63 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="Banner" Manufacturer="EXL-Norwin" Version="0.1.0"
+           UpgradeCode="22AF2B0D-B306-4647-93CA-5B8CE2F69512" Scope="perMachine" InstallerVersion="500">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Banner is installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <Property Id="INSTALLLEVEL" Value="1" />
+    <Property Id="BANNERSTART" Secure="yes">
+      <RegistrySearch Id="FindStartup" Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Run"
+                      Name="EXL-Norwin Banner" Type="raw" Bitness="always64" />
+    </Property>
+    <Launch Condition="Installed OR WIX_UPGRADE_DETECTED OR NOT BANNERSTART"
+            Message="Remove the earlier script-based Banner installation before installing this MSI." />
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="BannerFolder" Name="EXL-Norwin Banner">
+        <Component Id="Client" Guid="*">
+          <File Id="App" Source="$(Bin)\Banner.exe" KeyPath="yes">
+            <Shortcut Id="StartBanner" Directory="ProgramMenuFolder" Name="Banner"
+                      WorkingDirectory="BannerFolder" Advertise="yes" />
+            <Shortcut Id="Settings" Directory="ProgramMenuFolder" Name="Banner Settings"
+                      Arguments="--settings" WorkingDirectory="BannerFolder" Advertise="yes" />
+          </File>
+          <RemoveFile Id="ColorFile" Name="color.txt" On="uninstall" />
+        </Component>
+        <Component Id="Startup" Guid="*">
+          <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Run"
+                         Name="EXL-Norwin Banner" Type="string" Value="&quot;[BannerFolder]Banner.exe&quot;" KeyPath="yes" />
+        </Component>
+        <Component Id="Renderer" Guid="*">
+          <File Id="Worker" Source="$(Bin)\BannerImages.exe" KeyPath="yes" />
+          <ServiceInstall Id="InstallImages" Name="EXLNorwinBannerImages" DisplayName="Banner Image Generator"
+                          Description="Refreshes the local Banner lock-screen image." Type="ownProcess"
+                          Start="auto" Account="NT AUTHORITY\LocalService" ErrorControl="normal" />
+          <ServiceControl Id="ControlImages" Name="EXLNorwinBannerImages" Start="install"
+                          Stop="both" Remove="uninstall" Wait="yes" />
+        </Component>
+        <Directory Id="ImageFolder" Name="Images">
+          <Component Id="ImageStorage" Guid="04B02DF5-4209-45E4-822E-1D7ABF2C04F2">
+            <CreateFolder>
+              <PermissionEx Sddl="D:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;0x1301bf;;;LS)(A;OICI;FRFX;;;BU)" />
+            </CreateFolder>
+            <RemoveFile Id="ImageFile" Name="Banner.png" On="uninstall" />
+            <RemoveFile Id="ImageTemp" Name="Banner.tmp" On="uninstall" />
+          </Component>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+    <Feature Id="Desktop" Title="Desktop banner" Description="Show the hostname and IP address at sign-in. Includes Banner Settings." Level="1" AllowAbsent="no">
+      <ComponentRef Id="Client" />
+      <ComponentRef Id="Startup" />
+    </Feature>
+    <Feature Id="Images" Title="Lock-screen image generator" Level="2"
+             Description="Create a PNG with hostname and IP before sign-in. Windows policy must be configured separately.">
+      <ComponentRef Id="Renderer" />
+      <ComponentRef Id="ImageStorage" />
+    </Feature>
+    <ui:WixUI Id="WixUI_FeatureTree" />
+    <UI>
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="CustomizeDlg" Order="99" Condition="NOT Installed" />
+      <Publish Dialog="CustomizeDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="99" Condition="NOT Installed" />
+    </UI>
+  </Package>
+</Wix>

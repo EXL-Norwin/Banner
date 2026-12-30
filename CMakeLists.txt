@@ -12,7 +12,19 @@ if(WIN32)
   add_executable(Banner WIN32 src/windows/Banner.cpp)
   target_link_libraries(Banner PRIVATE gdiplus iphlpapi ws2_32 comdlg32 ole32 uuid shell32 user32 gdi32)
   install(TARGETS Banner DESTINATION .)
-  install(FILES src/windows/Setup.ps1 DESTINATION .)
+  add_executable(BannerImages WIN32 src/windows/ImageService.cpp)
+  target_include_directories(BannerImages PRIVATE src/shared)
+  target_link_libraries(BannerImages PRIVATE gdiplus iphlpapi ws2_32 advapi32)
+  if(CMAKE_SIZEOF_VOID_P EQUAL 8)
+    add_custom_target(msi
+      COMMAND "${CMAKE_BINARY_DIR}/wix/wix.exe" build -arch x64
+              -ext WixToolset.UI.wixext
+              -d "Bin=$<TARGET_FILE_DIR:Banner>"
+              -out "${CMAKE_BINARY_DIR}/Banner-0.1.0-preview.3-x64.msi"
+              "${CMAKE_SOURCE_DIR}/src/windows/Banner.wxs"
+      WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/wix"
+      DEPENDS Banner BannerImages VERBATIM)
+  endif()
   set(CPACK_GENERATOR ZIP)
 elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
   find_package(PkgConfig REQUIRED)
