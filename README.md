@@ -15,7 +15,8 @@ to anyone at the console. VPNs and multiple network adapters can affect the addr
 
 ## Windows x64 Preview 3
 
-[Download the MSI installer](https://git.bsjhome.com/EXL-Norwin/Banner/releases/download/v0.1.0-preview.3/Banner-0.1.0-preview.3-x64.msi) · [Release notes](https://git.bsjhome.com/EXL-Norwin/Banner/releases/tag/v0.1.0-preview.3)
+Look for `Banner-0.1.0-preview.3-x64.msi` under **Releases** for `v0.1.0-preview.3`.
+If the installer is unavailable, follow the [Windows build instructions](#build-on-windows-x64).
 
 1. Close any running portable Banner. If you previously used Setup.ps1 to install
    Preview 1 or 2, first remove that installation with its original removal command
