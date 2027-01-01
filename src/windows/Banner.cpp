@@ -11,7 +11,7 @@
 
 #define IDT_INITIAL_POSITION_TIMER 1 // Timer ID
 
-constexpr int bannerHeight = banner::height;
+constexpr int bannerHeight = 18;
 UINT g_uAppBarMessage;
 banner::State current;
 void refresh(HWND hwnd) {
@@ -131,7 +131,7 @@ LRESULT CALLBACK WindowProcedure(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
         }
         case WM_CREATE: {
             SetTimer(hwnd, 2, 5000, nullptr);
-            hFont = CreateFont(-16, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE, ANSI_CHARSET,
+            hFont = CreateFont(bannerHeight - 3, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE, ANSI_CHARSET,
                                OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY,
                                DEFAULT_PITCH | FF_SWISS, "Arial");
             SetTimer(hwnd, IDT_INITIAL_POSITION_TIMER, 100, NULL); // Delay initial position

@@ -16,6 +16,13 @@ if(WIN32)
   target_include_directories(BannerImages PRIVATE src/shared)
   target_link_libraries(BannerImages PRIVATE gdiplus iphlpapi ws2_32 advapi32)
   if(CMAKE_SIZEOF_VOID_P EQUAL 8)
+    find_program(INNO_COMPILER NAMES ISCC.exe HINTS "C:/Program Files/Inno Setup 7" "C:/Program Files (x86)/Inno Setup 6")
+    if(INNO_COMPILER)
+      add_custom_target(inno
+        COMMAND "${INNO_COMPILER}" /Qp "/DMyAppVersion=${PROJECT_VERSION}"
+                "/DBinDir=$<TARGET_FILE_DIR:Banner>" "${CMAKE_SOURCE_DIR}/src/windows/Banner.iss"
+        DEPENDS Banner BannerImages VERBATIM)
+    endif()
     add_custom_target(msi
       COMMAND "${CMAKE_BINARY_DIR}/wix/wix.exe" build -arch x64
               -ext WixToolset.UI.wixext
@@ -36,7 +43,7 @@ elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
   install(FILES src/linux/banner-image.service DESTINATION /lib/systemd/system)
   install(FILES src/linux/banner.conf DESTINATION lib/sysusers.d)
   set(CPACK_PACKAGING_INSTALL_PREFIX "/usr")
-  set(CPACK_DEBIAN_PACKAGE_MAINTAINER "EXL-Norwin")
+  set(CPACK_DEBIAN_PACKAGE_MAINTAINER "BSJOps")
   set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
   set(CPACK_GENERATOR DEB)
 else()
